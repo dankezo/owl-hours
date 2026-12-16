@@ -18,6 +18,8 @@ const assert=require('node:assert/strict');
    await p.goto('http://127.0.0.1:8080/');
    await p.locator('.oh-grid').waitFor();
    if(width===390){
+     // Production registers only on HTTPS. This test server is an HTTP loopback.
+     await p.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
      await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
      await p.context().setOffline(true);await p.reload();await p.locator('.oh-grid').waitFor();
      await p.locator('[data-act="nav:5"]').click();await p.locator('.oc h2').waitFor();
