@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+def ref = providers.gradleProperty('owlSupabaseRef').orElse('').get().trim()
+if (ref && !(ref ==~ /[a-z0-9]{8,40}/)) {
+    throw new GradleException('owlSupabaseRef must be a Supabase project reference, without a URL.')
+}
+def host = ref ? ref + '.supabase.co' : ''
+def site = rootProject.file('../docs')
+android {
+    namespace 'space.owlhours.diary'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'space.owlhours.diary'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '0.1.0'
+        buildConfigField 'String', 'API_HOST', '"' + host + '"'
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main.assets.srcDirs = [site]
+    }
+}
+
+tasks.register('verifyWebBundle') {
+    inputs.dir(site)
+    doLast {
+        if (!new File(site, 'index.html').isFile()) {
+            throw new GradleException('Expected ../docs/index.html relative to android/.')
+        }
+        def privateFiles = fileTree(site) {
+            include '**/.env*', '**/*.pem', '**/*.jks', '**/*.keystore', '**/*service_role*'
+        }
+        if (!privateFiles.isEmpty()) {
+            throw new GradleException('Remove private material from the public web bundle.')
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn 'verifyWebBundle' }
+
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'androidx.webkit:webkit:1.14.0'
+}

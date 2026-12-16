@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Owl Hours</string>
+    <string name="notice_title">Before your first check-in</string>
+    <string name="notice">Owl Hours is a personal diary for adults on daytime schedules. It is not a medical device and cannot diagnose, treat, cure or prevent any condition. Ask a clinician about persistent sleep problems. Do not drive when sleepy.\n\nYour diary stays in this app on this device. Clearing app storage can erase entries. On a shared device, others may see them. Opening a reference leaves the app and shares your request with the external site.</string>
+    <string name="online_notice">Optional email sign-in and community participation contact the configured service. Review its privacy terms before using either feature.</string>
+    <string name="start">Open diary</string>
+    <string name="exit">Exit</string>
+    <string name="browser_missing">No browser available to open this reference.</string>
+    <string name="export_help">Browser downloads are unavailable here. Use the text preview in the diary if available.</string>
+    <string name="page_failure">This view could not load. Reopen Owl Hours. If it persists, update Android System WebView.</string>
+</resources>

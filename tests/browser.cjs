@@ -1,0 +1,33 @@
+const {chromium}=require('playwright');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']});
+ try{
+  fs.mkdirSync('captures',{recursive:true});
+  for(const [width,height] of [[390,844],[1360,900],[320,690]]){
+   const p=await browser.newPage({viewport:{width,height}}),errors=[];
+   p.on('pageerror',e=>errors.push(e.message));
+   const shot=async name=>{
+    await p.screenshot({path:'captures/'+width+'-'+name+'.png',fullPage:true,animations:'disabled'});
+    const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+    console.log(name,width,overflow);assert(overflow<3,name+' overflow '+overflow)
+   };
+   p.setDefaultTimeout(7000);
+   const click=async a=>{await p.waitForTimeout(270);await p.locator('[data-act="'+a+'"]').first().click()};
+   await p.goto('http://127.0.0.1:8080/');
+   await p.locator('.oh-grid').waitFor();await shot('morning');
+   await click('a:0:2');await shot('sleepiness');await click('a:1:1');await click('a:2:2');
+   await p.locator('.oh-fact').waitFor();await shot('summary');
+   await click('focus');await click('a:3:0');await click('nav:1');await click('sample');await shot('reports');
+   await click('nav:3');await shot('research');
+   await click('nav:2');await shot('community');
+   await click('nav:4');await p.waitForTimeout(1300);await shot('studio');
+   console.log('3D canvases',await p.locator('canvas').count());
+   await click('nav:5');await shot('account');
+   await click('language');await click('night');await shot('evening');
+   await click('a:4:1');await click('a:5:1');await shot('no-plan');
+   assert.deepEqual(errors,[]);await p.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

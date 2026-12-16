@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notice_title">Trước lần ghi đầu tiên</string>
+    <string name="notice">Owl Hours là nhật ký cá nhân cho người lớn sinh hoạt ban ngày. Đây không phải thiết bị y tế. Ứng dụng không thể chẩn đoán, điều trị, chữa khỏi hoặc phòng ngừa bệnh. Hãy hỏi bác sĩ khi vấn đề giấc ngủ kéo dài. Không lái xe khi buồn ngủ.\n\nNhật ký nằm trong ứng dụng trên thiết bị này. Xóa dữ liệu ứng dụng có thể xóa cả nhật ký. Người dùng chung thiết bị có thể nhìn thấy các mục đã ghi. Khi bạn mở tài liệu tham khảo, trình duyệt sẽ gửi yêu cầu tới trang bên ngoài.</string>
+    <string name="online_notice">Đăng nhập bằng email và tham gia cộng đồng là tùy chọn có kết nối đến dịch vụ đã cấu hình. Hãy đọc chính sách riêng tư trước khi dùng.</string>
+    <string name="start">Mở nhật ký</string>
+    <string name="exit">Thoát</string>
+    <string name="browser_missing">Không có trình duyệt để mở tài liệu này.</string>
+    <string name="export_help">Không thể tải tệp qua trình duyệt ở đây. Hãy dùng phần xem trước văn bản trong nhật ký nếu có.</string>
+    <string name="page_failure">Không thể tải nội dung. Hãy mở lại Owl Hours. Nếu vẫn còn lỗi, hãy cập nhật Android System WebView.</string>
+</resources>
