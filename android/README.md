@@ -1,6 +1,6 @@
 # Owl Hours for Android
 
-This is an uncompiled Android Studio source project. The Android shell bundles the adjacent docs directory at build time. It does not depend on a deployed website for journaling. Keep the extracted folder layout intact.
+The GitHub workflow compiles a debug APK and unsigned release bundle and runs Android lint. The Android shell bundles the adjacent docs directory at build time. It does not depend on a deployed website for journaling. Keep the extracted folder layout intact.
 
 ## Build
 
@@ -18,7 +18,7 @@ For store delivery use Build > Generate Signed Bundle or APK > Android App Bundl
 
 The Gradle asset root is ../docs. Include its public front-end files only. Assets must use relative URLs, external scripts packaged locally, no inline handlers, no eval and no third-party network resources. The Android document runs from https://appassets.androidplatform.net/assets/index.html. Skip service-worker registration for this host. Use a current Android System WebView. The system Back action follows browser history and otherwise exits.
 
-The default network allowlist for WebView excludes remote subresources. Optional sign-in and opt-in community actions require BOTH a configured web client with Supabase URL and publishable key AND the same project reference supplied to Gradle. Never place privileged keys in app assets. An example using a fictional reference is
+The default WebView allowlist includes the dedicated Owl Hours Supabase origin and no other remote subresources. Optional sign-in and opt-in community actions require BOTH a configured web client with Supabase URL and publishable key AND the same project reference supplied to Gradle. Never place privileged keys in app assets. An example using a fictional reference is
 
     gradle :app:assembleDebug -PowlSupabaseRef=abcdefghijklmnopqrst
 

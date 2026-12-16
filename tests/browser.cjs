@@ -38,5 +38,33 @@ const assert=require('node:assert/strict');
    await click('a:0:6');await click('a:1:3');await p.locator('[role="alert"]').waitFor();
    assert.deepEqual(errors,[]);await p.close();
   }
+ // Separate isolated context with a fully intercepted transport. Never send email.
+ const p=await browser.newPage({serviceWorkers:'block'});p.setDefaultTimeout(5000);
+ const calls=[], email='diary-test@example.invalid';
+ await p.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.OWL_CLOUD={url:"https://mockowlhoursproject.supabase.co",key:"sb_publishable_mock_123456789012345",emailDelivery:true}'}));
+ await p.route('https://mockowlhoursproject.supabase.co/**',r=>{
+   const req=r.request(),path=new URL(req.url()).pathname;
+   calls.push([path,req.postDataJSON()]);
+   const result=path.endsWith('/verify')?{access_token:'simulated',refresh_token:'mock',expires_in:3600,user:{email}}:path.endsWith('/owl_poll')?{mine:null,week:'2026-12-14',report:null}:{};
+   return r.fulfill({json:result,headers:{'access-control-allow-origin':'*'}})
+ });
+ await p.goto('http://127.0.0.1:8080/');
+ const hit=a=>p.locator('[data-act="'+a+'"]').first().click();
+ await hit('nav:5');await p.locator('input[type=email]').fill(email);await p.locator('form button').click();
+ await p.locator('input[autocomplete=one-time-code]').fill('31234567');await p.locator('form input[type=checkbox]').check();await p.locator('form button').click();
+ await p.getByText(email,{exact:true}).waitFor();
+ await p.reload();await hit('nav:5');await p.getByText(email,{exact:true}).waitFor();await hit('nav:2');
+ await p.locator('.oc input[type=checkbox]').waitFor();
+ const choice=p.getByRole('button',{name:'Dừng đúng lúc',exact:true});await choice.click();
+ assert(!calls.some(([path])=>path.endsWith('owl_vote')));
+ await p.locator('.oc input[type=checkbox]').check();await choice.click();
+ await p.getByText('Đã ghi nhận.',{exact:true}).waitFor();
+ const vote=calls.find(([path])=>path.endsWith('owl_vote'));
+ assert.deepEqual(vote[1],{p_choice:0,p_week:'2026-12-14'});
+ assert.deepEqual(calls[0][1],{email,create_user:true});
+ assert.deepEqual(calls[1][1],{email,token:'31234567',type:'email'});
+ await hit('nav:5');await p.getByRole('button',{name:'Đăng xuất',exact:true}).click();
+ await p.locator('input[type=email]').waitFor();
+ console.log('Mocked email, remember, opt-in, minimal vote and sign-out OK');await p.close();
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

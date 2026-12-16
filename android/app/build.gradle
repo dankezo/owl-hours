@@ -2,7 +2,7 @@ plugins {
     id 'com.android.application'
 }
 
-def ref = providers.gradleProperty('owlSupabaseRef').orElse('').get().trim()
+def ref = providers.gradleProperty('owlSupabaseRef').orElse('jogzveepjubprdmwvgiv').get().trim()
 if (ref && !(ref ==~ /[a-z0-9]{8,40}/)) {
     throw new GradleException('owlSupabaseRef must be a Supabase project reference, without a URL.')
 }
@@ -15,8 +15,8 @@ android {
         applicationId 'space.owlhours.diary'
         minSdk 26
         targetSdk 36
-        versionCode 2
-        versionName '0.4.0'
+        versionCode 3
+        versionName '0.4.2'
         buildConfigField 'String', 'API_HOST', '"' + host + '"'
     }
     buildFeatures {

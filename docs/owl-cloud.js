@@ -81,7 +81,7 @@ function view(host,vi){
    const f=node('form',el),l=node('label',f,title),i=node('input',l);
    i.required=true;i.type=type;
    i.autocomplete=type==='email'?'email':'one-time-code';
-   if(type==='text'){i.inputMode='numeric';i.pattern='[0-9]{6,10}';i.maxLength=10}
+   if(type==='text'){i.inputMode='numeric';i.pattern='[0-9]{8}';i.maxLength=8}
    const btn=node('button',f,label,'b');btn.type='submit';
    f.addEventListener('submit',e=>{e.preventDefault();run(()=>fn(i.value.trim()))});
    return {i,f}
@@ -92,8 +92,7 @@ window.mountAccount=function(host,vi){
  const {t,body:b,msg,button,form,run}=view(host,vi);
  let email='',remember=false,expires=0;
  function header(){
-  b.replaceChildren();node('small',b,'Owl Hours','k');
-  node('h2',b,t('Your account','Tài khoản'));
+  b.replaceChildren();node('h2',b,t('Email sign-in','Đăng nhập qua email'));
   node('p',b,t('Keep your diary on this device. An account is only needed to join the weekly poll.','Nhật ký nằm trên máy này. Bạn chỉ cần tài khoản để tham gia bình chọn hằng tuần.'))
  }
  const offline=t('Local edition. Email sign-in is not connected. You can still use the diary and reports.','Bản cục bộ chưa kết nối đăng nhập email. Bạn vẫn có thể ghi nhật ký và xem báo cáo.');
@@ -101,6 +100,7 @@ window.mountAccount=function(host,vi){
    header();
    if(!ready){node('p',b,offline,'slab');return}
    const s=read();if(s)return signed(s);
+   if(cfg.emailDelivery!==true){node('p',b,t('Email sign-in is in testing. You can use the full diary without signing in.','Đăng nhập đang thử nghiệm. Bạn có thể dùng toàn bộ nhật ký mà không cần tài khoản.'),'slab');return}
    const {i}=form(b,'Email','email',t('Send a code','Gửi mã'),async v=>{email=v;await send()});
    i.value=email;
    node('small',b,t('The first sign-in creates an account. Each new sign-in needs a fresh code.','Lần đăng nhập đầu tạo tài khoản. Mỗi lần đăng nhập mới cần một mã mới.'));
@@ -114,7 +114,7 @@ window.mountAccount=function(host,vi){
  function verify(){
    header();
    node('p',b,t('If delivery is available, enter the one-time code sent to ','Nếu nhận được thư, nhập mã dùng một lần gửi đến ')+email);
-   const {f,i}=form(b,t('Code · 10 minute limit','Mã · hiệu lực 10 phút'),'text',t('Sign in','Đăng nhập'),async token=>{
+   const {f,i}=form(b,t('8 digits · valid for 10 minutes','8 chữ số · hiệu lực 10 phút'),'text',t('Sign in','Đăng nhập'),async token=>{
      if(Date.now()>=expires){msg.textContent=t('Request a fresh code.','Hãy lấy mã mới.');return}
      let x;
      try{x=await call('/auth/v1/verify',{email,token,type:'email'})}
@@ -128,7 +128,7 @@ window.mountAccount=function(host,vi){
    (function tick(){
      const n=Math.max(0,Math.ceil((cooldown-Date.now())/1000));
      retry.disabled=n>0;retry.textContent=t('Resend','Gửi lại')+(n?' · '+n+'s':'');
-     if(n&&b.contains(retry)&&host.contains(b))setTimeout(tick,1000)
+     if(n&&b.contains(retry)&&host.isConnected)setTimeout(tick,1000)
    })();
    button(b,t('Change email','Đổi email'),start);
    i.focus()
@@ -178,9 +178,9 @@ window.mountCommunity=function(host,vi,rows){
  async function display(){
    skeleton();
    if(!ready||!read()){
-     node('p',b,ready?t('Sign in from Account to view the poll.','Đăng nhập ở Tài khoản để xem bình chọn.'):t('Local edition. Community service is not connected.','Bản cục bộ chưa kết nối dịch vụ cộng đồng.'));
+     node('p',b,ready?(cfg.emailDelivery===true?t('Sign in from Account to view the poll.','Đăng nhập ở Tài khoản để xem bình chọn.'):t('Voting has not opened yet. Explore a published study below.','Bình chọn chưa mở. Bạn có thể xem kết quả nghiên cứu dưới đây.')):t('Local edition. Community service is not connected.','Bản cục bộ chưa kết nối dịch vụ cộng đồng.'));
      const stat=node('section',b,null,'slab');
-     node('small',stat,t('A student cohort · not app users','Nhóm nghiên cứu sinh viên · không phải người dùng app'),'k');
+     node('small',stat,t('A student cohort · not app users','Nghiên cứu trên sinh viên · dữ liệu ngoài ứng dụng'),'k');
      node('h3',stat,t('How often did students have a bedtime plan?','Sinh viên đã định giờ ngủ bao nhiêu lần?'));
      node('p',stat,t('604 of 2,538 diary reports included a plan.','604 trong 2.538 lượt ghi có giờ dự định.'));
      const track=node('div',stat,null,'bar');node('i',track).style.width='23.8%';

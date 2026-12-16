@@ -6,6 +6,12 @@ on:
 permissions:
   contents: read
 jobs:
+  connection:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tests/connection.cjs
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
