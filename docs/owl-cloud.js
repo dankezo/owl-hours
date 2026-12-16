@@ -179,7 +179,14 @@ window.mountCommunity=function(host,vi,rows){
    skeleton();
    if(!ready||!read()){
      node('p',b,ready?t('Sign in from Account to view the poll.','Đăng nhập ở Tài khoản để xem bình chọn.'):t('Local edition. Community service is not connected.','Bản cục bộ chưa kết nối dịch vụ cộng đồng.'));
-     chart(b,true,[45,35,20]);return
+     const stat=node('section',b,null,'slab');
+     node('small',stat,t('A student cohort · not app users','Nhóm nghiên cứu sinh viên · không phải người dùng app'),'k');
+     node('h3',stat,t('How often did students have a bedtime plan?','Sinh viên đã định giờ ngủ bao nhiêu lần?'));
+     node('p',stat,t('604 of 2,538 diary reports included a plan.','604 trong 2.538 lượt ghi có giờ dự định.'));
+     const track=node('div',stat,null,'bar');node('i',track).style.width='23.8%';
+     node('small',stat,t('23.8% · 119 university students. Repeated reports.','23,8% · 119 sinh viên, mỗi người ghi nhiều lần.'));
+     const cite=node('a',stat,'Pu et al. · Sleep Medicine 2025 ↗');cite.href='https://doi.org/10.1016/j.sleep.2025.106556';cite.target='_blank';cite.rel='noreferrer noopener';
+     const example=node('details',b);node('summary',example,t('Preview a sample weekly poll','Xem ví dụ bình chọn tuần'));chart(example,true,[45,35,20]);return
    }
    const owner=read()?.email,r=await rpc('poll');
    if(!host.contains(b)||read()?.email!==owner)return;
