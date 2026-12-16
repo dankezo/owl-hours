@@ -25,8 +25,12 @@ const assert=require('node:assert/strict');
    await click('nav:4');await p.waitForTimeout(1300);await shot('studio');
    console.log('3D canvases',await p.locator('canvas').count());
    await click('nav:5');await shot('account');
-   await click('language');await click('night');await shot('evening');
+   await click('language');await click('nav:0');await click('night');await shot('evening');
    await click('a:4:1');await click('a:5:1');await shot('no-plan');
+   await click('morning');await click('logfacts');assert.equal(await p.locator('#morefacts a').count(),4);
+   await click('remember');await p.reload();await p.locator('[data-act="edit"]').waitFor();
+   await click('nav:5');p.once('dialog',d=>d.accept());await click('wipe');await click('nav:0');await p.locator('.oh-grid').waitFor();
+   await click('a:0:6');await click('a:1:3');await p.locator('[role="alert"]').waitFor();
    assert.deepEqual(errors,[]);await p.close();
   }
  }finally{await browser.close()}
