@@ -201,6 +201,6 @@ root.addEventListener('click',e=>{
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;if(mode===0)render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastDay!==today()){lastDay=today();night=false;reset();render()}});
-if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='appassets.androidplatform.net'&&window.top===window)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname!=='appassets.androidplatform.net'&&window.top===window)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 render();
 })();

@@ -16,7 +16,15 @@ const assert=require('node:assert/strict');
    p.setDefaultTimeout(7000);
    const click=async a=>{await p.waitForTimeout(270);await p.locator('[data-act="'+a+'"]').first().click()};
    await p.goto('http://127.0.0.1:8080/');
-   await p.locator('.oh-grid').waitFor();await p.evaluate(()=>document.fonts.ready);await shot('morning');
+   await p.locator('.oh-grid').waitFor();
+   if(width===390){
+     await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+     await p.context().setOffline(true);await p.reload();await p.locator('.oh-grid').waitFor();
+     await p.locator('[data-act="nav:5"]').click();await p.locator('.oc h2').waitFor();
+     await p.locator('[data-act="nav:0"]').first().click();
+     await p.context().setOffline(false);console.log('Offline check-in and account shell passed');
+   }
+   await p.evaluate(()=>document.fonts.ready);await shot('morning');
    assert(await p.evaluate(()=>document.fonts.check('34px Newsreader')&&document.fonts.check('16px Manrope')));
    const phase=p.locator('[data-act="a:0:5"]'), box=await phase.boundingBox();
    console.log("bottom",width,box.y+box.height);
@@ -41,7 +49,7 @@ const assert=require('node:assert/strict');
  // Separate isolated context with a fully intercepted transport. Never send email.
  const p=await browser.newPage({serviceWorkers:'block'});p.setDefaultTimeout(5000);
  const calls=[], email='diary-test@example.invalid';
- await p.route('**/config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.OWL_CLOUD={url:"https://mockowlhoursproject.supabase.co",key:"sb_publishable_mock_123456789012345",emailDelivery:true}'}));
+ await p.route(/\/config\.js(?:\?.*)?$/,r=>r.fulfill({contentType:'application/javascript',body:'window.OWL_CLOUD={url:"https://mockowlhoursproject.supabase.co",key:"sb_publishable_mock_123456789012345",emailDelivery:true}'}));
  await p.route('https://mockowlhoursproject.supabase.co/**',r=>{
    const req=r.request(),path=new URL(req.url()).pathname;
    calls.push([path,req.postDataJSON()]);

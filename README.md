@@ -26,4 +26,4 @@ Run from the repository root. No bundler required.
     node blender/audit_owl_glb.js
     python tools/package.py
 
-Bump the cache version in docs/sw.js after changes. GitHub Pages serves main /docs. See [visual direction and asset credits](DESIGN.md), [3D workflow](blender/README.md), [optional login and poll](backend/README.md) and [methods](METHODS.md). Each chart links to its source. Answer notes are stored in docs/evidence.js.
+Bump the cache version in docs/sw.js and update the version stamps in docs/index.html after changes. GitHub Pages serves main /docs. See [visual direction and asset credits](DESIGN.md), [3D workflow](blender/README.md), [optional login and poll](backend/README.md) and [methods](METHODS.md). Each chart links to its source. Answer notes are stored in docs/evidence.js.

@@ -186,7 +186,7 @@ h1:focus{outline:0}
  .oh-title,.oh-check .oh-flow .oh-title{font-size:clamp(33px,9vw,45px);margin:13px 0 7px;line-height:1.09}
  .oh-help{font-size:13px}.oh-grid{gap:9px;margin:18px 0 3px}
  .oh-opt{min-height:52px;font-size:14px;gap:9px;padding:10px 12px;border-radius:11px}.phase{width:19px;height:19px}
- .oh-fact,.oh-answer-tip,.oh-alert,.oh-link,.oh-flow p,.oh-primary,.oh-secondary{font-size:13px}
+ .oh-fact,.oh-answer-tip,.oh-alert,.oh-link,.oh-flow p:not(.oh-count),.oh-primary,.oh-secondary{font-size:13px}
  .oh-foot{font-size:11px;gap:0;padding-block:13px 8px;align-content:end}.oh-foot button{font-size:11px;min-height:34px}
  .oh-foot .flx{column-gap:18px}.oh-mini{width:87px;height:72px}
  .oh-panel{grid-template-columns:1fr;gap:0}.oh-page{min-width:0;overflow-wrap:anywhere}
