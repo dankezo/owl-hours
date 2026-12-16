@@ -22,7 +22,7 @@ const assert=require('node:assert/strict');
      await p.evaluate(async()=>{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready});
      await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
      await p.context().setOffline(true);await p.reload();await p.locator('.oh-grid').waitFor();
-     await p.locator('[data-act="nav:5"]').click();await p.locator('.oc h2').waitFor();
+     await p.locator('header [data-act="nav:5"]').click();await p.locator('.oc h2').waitFor();
      await p.locator('[data-act="nav:0"]').first().click();
      await p.context().setOffline(false);console.log('Offline check-in and account shell passed');
    }
