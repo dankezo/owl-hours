@@ -148,7 +148,7 @@ public final class MainActivity extends ComponentActivity {
                     return refused();
                 }
                 if (!"GET".equals(r.getMethod())) return refused();
-                if (r.isForMainFrame() && !"/assets/index.html".equals(u.getPath())) return refused();
+                if (r.isForMainFrame() && !"/assets/index.html".equals(u.getPath()) && !"/assets/privacy.html".equals(u.getPath())) return refused();
                 WebResourceResponse response = assets.shouldInterceptRequest(u);
                 if (response == null) return refused();
                 if (r.isForMainFrame()) {
