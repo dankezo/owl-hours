@@ -61,9 +61,14 @@ h1:focus{outline:0}
 .fireflies{inset:0}
 .fireflies i{width:2px;height:2px;background:#fff5bb;border-radius:50%;box-shadow:0 0 5px #fff5bb;animation:glint 5.5s var(--d) ease-in-out infinite}
 .voyage{width:clamp(194px,19vw,365px);aspect-ratio:1.12;left:75%;top:72%;transform:translate(-50%,-80%)}
-.skiff{inset:0;transform-origin:50% 91%;animation:bob 6s ease-in-out infinite}
-.owl{width:81%;height:74%;left:9.5%;bottom:16%;pointer-events:auto;filter:drop-shadow(0 5px 8px #0e285478)}
-.owl:hover{transform:translateY(-5px)}
+.skiff{inset:0}
+.skiff .owl>svg,.boat{animation:bob 6s ease-in-out infinite;transform-origin:center bottom}
+.oh-art{z-index:0}.oh-top,.oh-foot,.oh-check{position:relative;z-index:1}
+@media(max-width:760px){.oh-top{z-index:5}}
+.oh-art .owl:hover{transform:none}
+.oh-art .owl:focus-visible{outline:2px solid var(--gold);border-radius:50%}
+.owl{width:81%;height:74%;left:9.5%;bottom:4%;pointer-events:auto;filter:drop-shadow(0 5px 8px #0e285478)}
+
 .boat{inset:auto 0 0;width:100%;filter:drop-shadow(0 4px 5px #491a2352)}
 .rings{width:130%;left:-15%;top:84%}
 .rings ellipse{transform-origin:center;transform-box:fill-box;animation:ripple 4.6s ease-out infinite}
