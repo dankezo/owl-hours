@@ -1,0 +1,44 @@
+name: Pip Blender studio
+on:
+  push:
+    branches: [main]
+    paths: ['blender/**','docs/assets/owl.glb','.github/workflows/studio.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pip:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load Blender 4.5 LTS
+        run: |
+          python -m pip install --only-binary=:all: bpy==4.5.14 pillow
+          python -c "import bpy; print(bpy.app.version_string)"
+      - name: Generate seven editable animation scenes
+        run: |
+          for clip in Idle Bounce Blink Tilt Wave Settle Dream; do
+            python blender/build_owl.py -- --out "studio/$clip" --clip "$clip"
+          done
+      - name: Render a portrait and a short motion proof
+        run: |
+          python blender/build_owl.py -- --out studio/portrait --clip Idle --render still --studio --phase 0.25 --samples 20 --size 768
+          python blender/build_owl.py -- --out frames --clip Wave --render loop --studio --fps 15 --samples 6 --size 360
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          frames = [Image.open(p).convert("RGB") for p in sorted(Path("frames").glob("*.png"))]
+          assert len(frames) >= 6
+          frames[0].save("studio/Pip-wave.webp",save_all=True,append_images=frames[1:],duration=67,loop=0,quality=90)
+          print(len(frames), "rendered animation frames")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owl-hours-blender-and-motion
+          path: studio/
+          if-no-files-found: error
