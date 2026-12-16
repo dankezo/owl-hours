@@ -24,7 +24,7 @@ function slip(p){return p&&Number.isFinite(p.target)&&p.created<p.target&&p.star
 const stored=()=>data.rows.find(r=>r.day===today());
 function setRow(r){data.rows=data.rows.filter(x=>x.day!==r.day).concat(r).sort((a,b)=>a.day.localeCompare(b.day));save()}
 function labels(){return [
- t(['Dưới 5 giờ','5 đến dưới 6 giờ','6 đến dưới 7 giờ','7 đến dưới 8 giờ','8 đến dưới 9 giờ','Từ 9 giờ','Không nhớ'],['Under 5 h','5 to under 6 h','6 to under 7 h','7 to under 8 h','8 to under 9 h','9 h or more','Not sure']),
+ t(['Dưới 5 giờ','5 đến dưới 6 giờ','6 đến dưới 7 giờ','7 đến dưới 8 giờ','8 đến dưới 9 giờ','Từ 9 giờ','Không nhớ rõ'],['Under 5 h','5 to under 6 h','6 to under 7 h','7 to under 8 h','8 to under 9 h','9 h or more','Not sure']),
  t(['Tỉnh táo','Hơi buồn ngủ','Khó giữ tỉnh táo','Đã ngủ gật'],['Alert','A little sleepy','Hard to stay awake','Dozed off']),
  t(['Không thức muộn','Muốn thức thêm','Quên mất giờ','Có việc bắt buộc','Cố ngủ mà khó ngủ','Chưa buồn ngủ','Nhiều lý do hoặc chưa rõ'],['No delay','Chose to stay up','Lost track of time','Work or other duties','Tried but could not sleep','Not sleepy yet','Mixed or unclear']),
  t(['Dễ dàng','Hơi khó','Rất khó','Không làm được','Chưa thử việc gì'],['Easy','A bit difficult','Very difficult','Unable to do it','Too early to tell']),
@@ -32,8 +32,8 @@ function labels(){return [
  t(['Lưu giờ này','Không định giờ'],['Save this time','No fixed plan'])]}
 function questions(){return [
  t('Đêm qua bạn ngủ được bao lâu?','How much did you sleep last night?'),
- t('Giờ bạn thấy tỉnh táo thế nào?','How sleepy do you feel right now?'),
- t('Tối qua bạn có thức muộn hơn ý mình?','Did you stay up later than you wanted?'),
+ t('Giờ bạn thấy thế nào?','How sleepy do you feel right now?'),
+ t('Điều gì khiến bạn thức muộn?','Did you stay up later than you wanted?'),
  t('Bạn tập trung làm việc thường ngày thế nào?','How easy was it to focus on a usual task?'),
  t('Bạn phải dậy đúng giờ vào sáng tới?','Do you have a fixed wake time tomorrow?'),
  t('Bạn định thử ngủ lúc nào?','When will you try to sleep?')]}
@@ -66,10 +66,18 @@ function sample(){return [2,3,3,1,2,4,3,3,1,2,4,3,1,2].map((h,i)=>({day:shift(to
 const paths={home:'M3 10 12 3l9 7v10H3Z M9 20v-7h6v7',reports:'M4 20V10M12 20V4M20 20v-7',people:'M16 20v-2a6 6 0 0 0-12 0v2 M10 3a4 4 0 1 1-.01 0M17 4a4 4 0 0 1 0 7m1 3q4 1 4 6',read:'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-4-2-10 1v14',cube:'M12 2 2.8 7v10L12 22l9.2-5V7ZM3 7l9 5 9-5m-9 5v10',user:'M12 3a4 4 0 1 1-.01 0M4 21a8 8 0 1 1 16 0',sun:'M12 7a5 5 0 1 1-.01 0 M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11ZM17 3v6M14 6h6',chev:'M6 12h12m-5-5 5 5-5 5',check:'M4 12l5 5L20 6',shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6'};
 const icon=k=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const btn=(act,s,cls='oh-link',alt='')=>'<button type="button" data-act="'+act+'" class="'+cls+'" '+(alt?'aria-label="'+alt+'"':'')+'>'+s+'</button>';
-const brand='<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 5l9 5q9-4 18 0l9-5v21Q39 40 22 40T4 25Z" fill="#15314a"/><path fill="#83dfc4" d="M8 20q2-11 14-5 13-6 14 5 0 12-14 14Q7 30 8 20Z"/><g fill="#15314a"><circle cx="15" cy="21" r="4"/><circle cx="29" cy="21" r="4"/></g><path fill="#f7ad56" d="M18 26l4-3 4 3-4 5Z"/></svg>';
-function hills(){
- let stars=Array.from({length:54},(_,i)=>'<circle class="oh-arc" style="animation-delay:-'+(i%9)/3+'s" cx="'+(i*177%591)+'" cy="'+(i*443%395)+'" r="'+(i%3+.7)*.76+'" fill="#fbeac8"/>').join('');
- return '<svg class="hills" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#152242"/><stop offset=".46" stop-color="#34527a"/><stop offset=".7" stop-color="#CF9791"/><stop offset="1" stop-color="#eda16c"/></linearGradient><radialGradient id="halo"><stop stop-color="#8cf1db" stop-opacity=".3"/><stop offset="1" stop-color="#75efdb" stop-opacity="0"/></radialGradient></defs><rect width="600" height="640" fill="url(#sky)"/><ellipse fill="url(#halo)" cx="294" cy="281" rx="226" ry="231"/>'+stars+'<g fill="#ffe4ad"><path d="M94 110a37 37 0 1 0 48 47q-52 11-48-47Z"/><path d="M478 145l4 12 10 3-10 3-4 12-4-12-10-3 10-3zM133 308l3 9 7 3-7 3-3 9-3-9-7-3 7-3z"/></g><path fill="#657b89" d="m0 395 78-57 95 64 107-4 55 21 147-43 44 7 74-52v309H0Z"/><path fill="#355774" d="M0 339Q121 476 238 457T600 376V640H0Z"/><path fill="#204359" d="M0 416Q115 384 286 467T600 403V640H0Z"/><path fill="#112d42" d="M0 453Q136 507 285 478T600 468V640H0Z"/><g fill="#ffcf97">'+Array.from({length:14},(_,i)=>'<circle cx="'+i*43+'" cy="'+(416+i*13%49)+'" r="1.9"/>').join('')+'</g></svg>'
+const brand='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6q9 6 16 6T36 6v15c0 9-7 15-16 15S4 30 4 21z" fill="currentColor"/><path d="M10 22a4 4 0 0 1 8 0m4 0a4 4 0 0 1 8 0" fill="none" stroke="#142754" stroke-width="2.6" stroke-linecap="round"/><path d="m20 24 3 2-3 4-3-4z" fill="#e29a39"/></svg>';
+let paused=false;try{paused=localStorage.getItem('owlhours.still')==='1'}catch{}
+function voyage(q,a){
+ const lights=Array.from({length:25},(_,i)=>'<i style="left:'+(i*37%97)+'%;top:'+(4+i*43%47)+'%;--d:-'+(i%9)+'.'+i%4+'s"></i>').join('');
+ const rings='<svg class="rings" viewBox="0 0 320 60" aria-hidden="true"><g fill="none" stroke-width="1.6" stroke="#fce2b4"><ellipse cx="160" cy="26" rx="121" ry="9"/><ellipse cx="160" cy="26" rx="135" ry="14"/></g></svg>';
+ const boat='<svg class="boat" viewBox="0 0 300 92" aria-hidden="true"><defs><linearGradient id="fold" x2="0.2" y2="1"><stop stop-color="#fffbdd"/><stop offset="1" stop-color="#f2ad79"/></linearGradient></defs><path fill="#b26449" d="M15 8 220 74 292 8 91 73Z"/><path fill="#ffce85" d="M12 7 154 54 292 7 220 77 86 77Z"/><path fill="url(#fold)" d="m12 7 142 47-68 23Z"/><path fill="#fff0bd" d="m292 7-72 70-66-23z"/><path fill="#db7354" d="m86 77 68-23 66 23Z"/><path d="m12 7 142 47L292 7" fill="none" stroke="#fffbe2" stroke-width="2"/></svg>';
+ const raft='<div class="skiff">'+btn('pet',owlMarkup(q,a),'owl',t('Chạm vào Cú','Pet the owl'))+boat+'</div>';
+ return '<section class="oh-art'+(paused?' still':'')+'"><div class="fireflies" aria-hidden="true">'+lights+'</div><div class="voyage">'+rings+raft+'</div></section>'
+}
+function phase(i){
+ let a=['M12 2A10 10 0 0 0 12 22Q-1 12 12 2','M12 2A10 10 0 0 0 12 22Q5 12 12 2','M12 2A10 10 0 0 0 12 22Z','M12 2A10 10 0 0 0 12 22Q19 12 12 2','M12 2A10 10 0 0 0 12 22Q25 12 12 2','M12 2A10 10 0 1 0 12.01 2Z'][i];
+ return '<svg class="phase" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f8deaa" fill-opacity=".11" stroke="currentColor" stroke-width="1.2"/><path d="'+a+'" fill="currentColor"/></svg>'
 }
 function learn(pair=history.at(-1)){
  if(!pair)return '';let f=OH_FACTS.facts[pair[0]][pair[1]],s=OH_FACTS.sources[f[2]];
@@ -77,9 +85,9 @@ function learn(pair=history.at(-1)){
 }
 function warning(){return '<div role="alert" class="oh-alert">'+t('Buồn ngủ thì không lái xe, kể cả xe máy. Nếu đang lái, dừng ở nơi an toàn và tìm phương tiện khác. Nên đi khám nếu hay ngủ gật hoặc từng suýt gặp tai nạn.','Do not drive or ride while sleepy. If driving, stop somewhere safe and arrange another ride. Seek clinical advice for repeated dozing or near misses.')+'</div>'}
 function ask(q){
- let choice=labels()[q],k=tonight(),p=data.plans[k]||{},help=[t('Ước chừng thời gian thực ngủ, bỏ qua lúc nằm thức.','Estimate actual sleep, leaving out time awake.'),t('Chọn cảm giác gần nhất với lúc này.','Pick the closest match right now.'),t('Chọn lý do chính. Không có câu trả lời đúng hay sai.','Pick the main reason, if any.'),t('Câu tùy chọn. Chọn “Chưa thử” nếu vừa thức dậy.','Optional. Choose “Too early” if you just woke up.'),t('Dành cho sáng ngày ','For the morning of ')+k,t('Chọn giờ bạn sẽ bắt đầu thử ngủ. Không cần ép mình ngủ.','Choose the time you intend to try sleeping.')][q];
- let top='<div class="spread"><span class="oh-kicker">'+(q<3?t('Buổi sáng','Morning')+'  /  0'+(q+1)+' &nbsp;·&nbsp; 03':t('Không bắt buộc','Optional'))+'</span><div class="oh-step">'+Array.from({length:q<3?3:q===3?1:2},(_,i)=>'<i class="'+(i<=(q>=4?q-4:q)?'on':'')+'"></i>').join('')+'</div></div>';
- let opt=(i,s)=>btn('a:'+q+':'+i,(q===0?'<span class="pip" style="--pig:'+['#c48358','#dbac5c','#babe79','#68af96','#66a9b5','#8088c3'][i]+'"></span>':'')+s,'oh-opt'+(q!==0&&i===choice.length-1&&i%2===0?' wide':''));
+ let choice=labels()[q],k=tonight(),p=data.plans[k]||{},help=[t('Chỉ tính lúc ngủ, trừ thời gian nằm thức.','Estimate actual sleep, leaving out time awake.'),t('Chọn mức buồn ngủ gần nhất với cảm giác lúc này.','Pick the closest match right now.'),t('Chọn lý do chính, hoặc chọn “Không thức muộn”.','Pick the main reason, if any.'),t('Câu tùy chọn. Chọn “Chưa thử” nếu vừa thức dậy.','Optional. Choose “Too early” if you just woke up.'),t('Dành cho sáng ngày ','For the morning of ')+k,t('Chọn giờ bạn sẽ bắt đầu thử ngủ. Không cần ép mình ngủ.','Choose the time you intend to try sleeping.')][q];
+ let top='<div class="stepper"><div class="oh-step">'+Array.from({length:q<3?3:q===3?1:2},(_,i)=>'<i class="'+(i<=(q>=4?q-4:q)?'on':'')+'"></i>').join('')+'</div><span>'+(q<3?t('Câu ','Question ')+(q+1)+' / 3':t('Tùy chọn','Optional'))+'</span></div>';
+ let opt=(i,s)=>btn('a:'+q+':'+i,(q===0?phase(i):'')+'<span>'+s+'</span>','oh-opt'+(q!==0&&i===choice.length-1&&i%2===0?' wide':''));
  let options=q===5?'<div class="oh-flow" style="margin-top:14px"><input aria-label="'+t('Giờ thử ngủ','Attempt time')+'" id="clock" class="oh-time" type="time"><div class="spread">'+btn('a:5:0',choice[0],'oh-primary')+btn('a:5:1',choice[1])+'</div></div>':'<div class="oh-grid">'+choice.slice(0,q===0?6:choice.length).map((s,i)=>opt(i,s)).join('')+'</div>';
  return top+'<h1 tabindex="-1" class="oh-type oh-title">'+questions()[q]+'</h1><p class="oh-help">'+help+'</p>'+(q===2&&draft.level>=2?warning():'')+options+'<div class="spread">'+(q===0?btn('a:0:6',choice[6]):q<=2?btn('back',t('← Quay lại','← Back')):q===3?btn('nofocus',t('Để sau','Later')):q===5?btn('rewake',t('← Giờ dậy','← Wake schedule')):'')+(edit?btn('cancel',t('Hủy sửa','Cancel edit')):'')+'</div>'+learn()
 }
@@ -95,7 +103,9 @@ function complete(r){let l=labels(),tips=t(['Nếu lịch này hợp với bạn
 }
 function home(){
  let r=stored(),last=history.at(-1),q=night?4:focus?3:stage;
- return '<div class="oh-home"><section class="oh-art">'+hills()+'<div class="day"><span>'+now().toLocaleDateString(vi?'vi-VN':'en-GB',{weekday:'short',day:'numeric',month:'short'})+'</span>'+btn('nav:4',icon('cube')+' 3D','','3D studio')+'</div>'+btn('pet',owlMarkup(last?last[0]:q,last?last[1]:-1),'owl',t('Chạm vào Cú','Pet the owl'))+'<div class="legend"><h2>'+ (night?t('Tối nay, chậm lại chút nhé.','A quieter evening.'):r&&!edit?t('Từng đêm một.','One night at a time.'):t('Đêm qua của bạn thế nào?','How was your night?'))+'</h2><p>'+ (night?t('Đặt giờ nếu muốn. Bạn luôn có thể bỏ qua.','Set a time only if you want to.'):t('Ba câu mỗi sáng. Cú sẽ giúp bạn nhìn lại cả tuần.','Three morning answers. One week in view.'))+'</p></div></section><section class="oh-check"><div class="oh-switch">'+btn('morning',icon('sun')+t('Buổi sáng','Morning'),night?'':'sel')+btn('night',icon('moon')+t('Tối nay','Tonight'),night?'sel':'')+'</div><div class="oh-section" aria-live="polite">'+(night?nightView():focus&&r?ask(3):r&&!edit?complete(r):ask(stage))+'</div></section></div>'
+ const date=now().toLocaleDateString(vi?'vi-VN':'en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const tabs='<div class="oh-switch">'+btn('morning',icon('sun')+t('Buổi sáng','Morning'),night?'':'sel')+btn('night',icon('moon')+t('Tối nay','Tonight'),night?'sel':'')+'</div>';
+ return '<div class="oh-home">'+voyage(last?last[0]:q,last?last[1]:-1)+'<section class="oh-check"><div class="journal-head">'+tabs+'<time datetime="'+today()+'">'+date+'</time></div><div class="oh-section" aria-live="polite">'+(night?nightView():focus&&r?ask(3):r&&!edit?complete(r):ask(stage))+'</div></section></div>'
 }
 let metric='level',lastDay=today();
 function chart(rows){
@@ -103,10 +113,10 @@ function chart(rows){
  let vals=Array.from({length:days},(_,i)=>{let k=shift(today(),i-days+1),r=rows.find(z=>z.day===k);return [k,r?.[metric]]});
  let labelsY=metric==='level'?['0','1','2','3']:['<5','5–6','6–7','7–8','8–9','9+'];
  let graph='<svg class="oh-chart" role="img" aria-label="'+t('Biểu đồ theo ngày, xem chi tiết ở bảng dưới','Daily chart, details in the table below')+'" viewBox="0 0 '+w+' 204">';
- for(let i=0;i<=max;i++){let y=162-i*138/max;graph+='<text font-size="12" x="0" y="'+(y+4)+'" fill="#4f6779">'+labelsY[i]+'</text><path d="M33 '+y+'H'+(w-4)+'" stroke="#dae3dd" stroke-dasharray="3 4"/>'}
+ for(let i=0;i<=max;i++){let y=162-i*138/max;graph+='<text font-size="12" x="0" y="'+(y+4)+'" fill="#4f6779">'+labelsY[i]+'</text><path d="M33 '+y+'H'+(w-4)+'" stroke="#dbe1ed" stroke-dasharray="3 4"/>'}
  let list='';
  vals.forEach(([k,v],i)=>{let x=33+(i+.5)*step,y=v==null?170:162-v*138/max,bw=step*.52;
- graph+='<text font-size="12" x="'+x+'" text-anchor="middle" y="196" fill="#4a5e71">'+k.slice(-2)+'</text>'+(v==null?'<path d="M'+(x-4)+' 170h8" stroke="#abbaba" stroke-width="2"/>':'<rect class="g" style="--d:'+i*33+'ms" x="'+(x-bw/2)+'" y="'+(y-4)+'" width="'+bw+'" height="'+(170-y)+'" rx="5" fill="'+(metric==='level'&&v>=2?'#cc7443':'#24766c')+'"><title>'+k+' · '+labels()[metric==='level'?1:0][v]+'</title></rect>');
+ graph+='<text font-size="12" x="'+x+'" text-anchor="middle" y="196" fill="#4a5e71">'+k.slice(-2)+'</text>'+(v==null?'<path d="M'+(x-4)+' 170h8" stroke="#abbaba" stroke-width="2"/>':'<rect class="g" style="--d:'+i*33+'ms" x="'+(x-bw/2)+'" y="'+(y-4)+'" width="'+bw+'" height="'+(170-y)+'" rx="5" fill="'+(metric==='level'&&v>=2?'#cb7043':'#455da1')+'"><title>'+k+' · '+labels()[metric==='level'?1:0][v]+'</title></rect>');
  list+='<div class="oh-line"><span>'+k+'</span><span>'+(v==null?'—':labels()[metric==='level'?1:0][v])+'</span></div>'
  });return graph+'</svg><p class="oh-help">'+(metric==='level'?t('0 tỉnh táo · 1 hơi buồn ngủ · 2 khó thức · 3 ngủ gật','0 alert · 1 a little sleepy · 2 struggling · 3 dozed'):t('Khoảng giờ ngủ. Mốc trên không tính vào nhóm.','Sleep bands in hours. Upper endpoints excluded.'))+t(' · Gạch ngang là thiếu dữ liệu.',' · Dash means missing.')+'</p><details><summary>'+t('Bảng theo ngày','Daily table')+'</summary>'+list+'</details>'
 }
@@ -124,10 +134,10 @@ function render(){
  if(typeof unmount==='function')unmount();unmount=null;
  document.documentElement.lang=vi?'vi':'en';document.title='Owl Hours · '+t('Nhật ký giấc ngủ','Sleep diary');
  let titles=t(['Hôm nay','Báo cáo','Cộng đồng','Nghiên cứu','Cú 3D','Tài khoản'],['Today','Reports','Community','Research','Owl 3D','Account']);
- let bar='<header class="oh-top">'+btn('nav:0',brand+'Owl Hours','oh-brand')+'<nav class="oh-nav">'+['home','reports','people','read','cube'].map((k,i)=>btn('nav:'+i,icon(k)+titles[i],mode===i?'sel':'')).join('')+'</nav><div class="oh-tools">'+btn('language',vi?'EN':'VI','',vi?'English':'Tiếng Việt')+btn('nav:5',icon('user'),mode===5?'sel':'',titles[5])+'</div></header>';
- let banner='<div class="oh-banner"><div><span class="oh-kicker">OWL HOURS &nbsp; / &nbsp; 0'+mode+'</span><h1 class="oh-type">'+titles[mode]+'</h1></div>'+btn('nav:4',owlMarkup(6,-1),'oh-mini','3D')+'</div>';
+ root.className=(mode===0?'lake':'paper')+(paused?' quiet':'');let bar='<header class="oh-top">'+btn('nav:0',brand+'Owl Hours','oh-brand')+'<nav class="oh-nav">'+['home','reports','people','read','cube'].map((k,i)=>btn('nav:'+i,icon(k)+titles[i],mode===i?'sel':'').replace('<button ',mode===i?'<button aria-current="page" ':'<button ')).join('')+'</nav><div class="oh-tools">'+btn('language',vi?'EN':'VI','',vi?'English':'Tiếng Việt')+btn('nav:5',icon('user'),mode===5?'sel':'',titles[5])+'</div></header>';
+ let banner='<div class="oh-banner"><h1 class="oh-type">'+titles[mode]+'</h1>'+btn('nav:4',owlMarkup(6,-1),'oh-mini','3D')+'</div>';
  let content=mode===0?home():'<section class="oh-page oh-section">'+(mode===4?'':banner)+'<div id="panel" class="oh-content">'+(mode===1?reports():'')+'</div>'+(mode===5?prefs():'')+'</section>';
- root.innerHTML=bar+'<main class="oh-main">'+content+'<footer class="oh-foot"><span>'+t('Nhật ký cá nhân · ','Private diary · ')+(keep?t('Đã bật lưu trên máy','On-device storage'):t('Tạm thời, mất khi tải lại','Session only, clears on reload'))+'</span><div class="flx">'+btn('nav:5',t('Dữ liệu & an toàn','Data & safety'))+(installEvent?btn('install',t('Cài ứng dụng','Install app')):'')+'</div></footer></main>';
+ root.innerHTML=bar+'<main class="oh-main">'+content+'<footer class="oh-foot"><span>'+t('Nhật ký cá nhân · ','Private diary · ')+(keep?t('Đã bật lưu trên máy','On-device storage'):t('Tạm thời, mất khi tải lại','Session only, clears on reload'))+'</span><div class="flx">'+btn('nav:5',t('Dữ liệu & an toàn','Data & safety'))+(mode===0?btn('pause',paused?t('Bật chuyển động','Resume motion'):t('Tắt chuyển động','Pause motion')):'')+(installEvent?btn('install',t('Cài ứng dụng','Install app')):'')+'</div></footer></main>';
  if(mode===3)mountStudies($('panel'),vi);
  if(mode===2)window.mountCommunity($('panel'),vi,data.rows);
  if(mode===4)unmount=window.mountOwlStudio($('panel'),vi);
@@ -154,6 +164,7 @@ root.addEventListener('click',e=>{
  let [cmd,x,y]=b.dataset.act.split(':');let k=tonight(),r=stored();
  if(cmd==='nav')return go(+x);
  if(cmd==='language'){vi=!vi;try{localStorage.setItem(langKey,vi?'vi':'en')}catch(e){}}
+ if(cmd==='pause'){paused=!paused;try{localStorage.setItem('owlhours.still',paused?'1':'0')}catch{}}
  if(cmd==='pet'){b.innerHTML=owlMarkup(1,0);return}
  if(cmd==='morning'||cmd==='night'){night=cmd==='night';return go(0)}
  if(cmd==='a'){
@@ -186,7 +197,7 @@ root.addEventListener('click',e=>{
  if(cmd==='import')return $('inputFile').click();
  if(cmd==='install'&&installEvent){installEvent.prompt();installEvent=null}
  render();
- if(cmd==='a'&&window.innerWidth<761)window.scrollTo(0,0)
+ if(cmd==='a'||cmd==='back'||cmd==='focus'){root.querySelector('h1')?.focus({preventScroll:true});if(window.innerWidth<761)window.scrollTo(0,0)}
 });
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;if(mode===0)render()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lastDay!==today()){lastDay=today();night=false;reset();render()}});

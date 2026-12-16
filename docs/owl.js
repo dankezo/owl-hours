@@ -82,28 +82,28 @@ function owlMarkup(q=0,a=-1){
   ${fin('l',left)}${fin('r',right)}
   @media(prefers-reduced-motion:reduce){#${n} *{animation:none!important;transition:none!important}}
   </style><defs>
-  ${grad('body','cx=".39" cy=".25" r=".78"',['0/dffff2','30/96ffdc/.94','57/53e3ca/.86','78/27bcb7/.93','91/179eae','97/64ead2','100/287c8b'])}
-  ${grad('fin','cx=".33" cy=".28" r=".86"',['0/9effef','49/4ee6d6','87/1a9cab','100/80f7d3'])}
+  ${grad('body','cx=".39" cy=".25" r=".78"',['0/fbffff','30/dcfaff/.94','57/92e7ff/.86','78/68a9f7/.93','91/4f71c4','97/fffccd','100/6379cb'])}
+  ${grad('fin','cx=".33" cy=".28" r=".86"',['0/dcfbff','49/8cdeff','87/537fcf','100/fff0ce'])}
   ${grad('iris','cx=".48" cy=".26" r=".78"',['0/164565','58/122844','83/207385','100/64e6ce'])}
   ${grad('eyeMat','cx=".42" cy=".47" r=".6"',['0/ffffed','72/fffef5','100/9edcc8'])}
   ${grad('blush','',['0/ff9683/.95','62/ff9983/.7','100/ff9389/0'])}
-  ${grad('bib','x1="0" x2=".18" y1="0" y2="1"',['0/fffef9','35/fffee2','80/bff5db','100/75e4ca/.8'],true)}
+  ${grad('bib','x1="0" x2=".18" y1="0" y2="1"',['0/fffef9','35/fffee2','80/d7f3ff','100/87c2ff/.8'],true)}
   ${grad('honey','cx=".32" cy=".24" r=".78"',['0/fff3aa','39/ffce50','82/f58b27','100/d9622b'])}
   ${grad('shine','x1=".32" x2=".65" y1="0" y2="1"',['0/ffffff/.92','100/ffffff/0'],true)}
   ${grad('shadow','',['0/154551/.38','63/185167/.16','100/20485d/0'])}
   </defs>
   <ellipse class="cast" cx="160" cy="241" rx="93" ry="12" fill="${uid('shadow')}"/>
-  ${sparkle(38,74,9,1)}${sparkle(59,52,4.5,2)}${sparkle(280,117,7,3)}${sparkle(261,203,6,4)}
+  
   <g class="hover"><g class="jiggle">
-  <path d="M160 39C120 39 104 18 84 25C72 29 78 59 72 77C65 95 57 117 61 153C65 203 100 225 160 225C220 225 255 203 259 153C263 117 255 95 248 77C242 59 248 29 236 25C216 18 200 39 160 39Z" fill="${uid('body')}" stroke="#157a89" stroke-opacity=".54" stroke-width="1.5"/>
-  <path d="M89 57Q82 27 97 34L123 47ZM231 57Q238 27 223 34L197 47Z" fill="#50bebc" opacity=".58"/>
+  <path d="M160 39C120 39 104 18 84 25C72 29 78 59 72 77C65 95 57 117 61 153C65 203 100 225 160 225C220 225 255 203 259 153C263 117 255 95 248 77C242 59 248 29 236 25C216 18 200 39 160 39Z" fill="${uid('body')}" stroke="#e3f6ff" stroke-opacity=".54" stroke-width="1.5"/>
+  <path d="M89 57Q82 27 97 34L123 47ZM231 57Q238 27 223 34L197 47Z" fill="#85a3ea" opacity=".58"/>
   <path d="M83 61Q79 24 97 30Q122 41 145 44Q95 47 75 100Z" fill="${uid('shine')}" opacity=".95"/>
   <path d="M83 88C91 56 129 44 173 49Q206 51 222 71C182 57 109 67 83 88" fill="${uid('shine')}" opacity=".77"/>
   <path d="M219 34Q239 24 238 48" fill="none" stroke="#eafffa" stroke-width="4.8" opacity=".72" stroke-linecap="round"/>
   <ellipse cx="106" cy="56" rx="12.5" ry="5.3" fill="white" transform="rotate(-19 106 56)" opacity=".83"/>
   <circle cx="126" cy="51" r="3.3" fill="white" opacity=".83"/>
   <path d="M160 89C129 55 77 71 77 116C77 145 98 155 104 175Q118 209 160 209Q202 209 216 175C222 155 243 145 243 116C243 71 191 55 160 89Z" fill="${uid('bib')}" stroke="white" stroke-width="2" stroke-opacity=".55"/>
-  <path d="M130 172q6 9 12 0m12 0q6 9 12 0m12 0q6 9 12 0m-48 13q6 8 12 0m12 0q6 8 12 0" fill="none" stroke="#68c7b8" stroke-width="3.8" opacity=".61" stroke-linecap="round"/>
+  <path d="M130 172q6 9 12 0m12 0q6 9 12 0m12 0q6 9 12 0m-48 13q6 8 12 0m12 0q6 8 12 0" fill="none" stroke="#6993d6" stroke-width="3.8" opacity=".61" stroke-linecap="round"/>
   <path d="M88 187Q119 223 191 213" stroke="#a2ffce" stroke-width="4.6" fill="none" opacity=".52" stroke-linecap="round"/>
   <g transform="translate(161 63) rotate(-24)"><path d="M2 -9A10 10 0 1 0 10 6A10 10 0 0 1 2 -9" fill="#2e988c" opacity=".4" transform="translate(0 1.5)"/><path d="M2 -9A10 10 0 1 0 10 6A10 10 0 0 1 2 -9" fill="#fff7c8"/><path d="M9 -8L10 -5L13 -4L10 -3L9 0L8 -3L5 -4L8 -5Z" fill="#fff"/></g>
   <g fill="#f4ffff" opacity=".62"><circle cx="244" cy="87" r="2"/><circle cx="240" cy="78" r="3.6"/><circle cx="235" cy="70" r="1.5"/><circle cx="98" cy="185" r="2.3"/><circle cx="103" cy="191" r="1"/></g>
